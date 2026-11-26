@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin's Blog Site</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F1E5',
+              200: '#EDE3D2',
+            },
+            ink: {
+              light: '#2D2926',
+              muted: '#6E665E',
+              dark: '#EFECE6',
+            },
+            night: {
+              900: '#161513',
+              800: '#211F1C',
+              700: '#2E2B27',
+            }
+          },
+          fontFamily: {
+            blog: ['Tahoma', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .bg-cream-gradient {
+      background: linear-gradient(135deg, #FDFBF7 0%, #F7F1E5 55%, #EFE5D5 100%);
+    }
+
+    .dark .bg-cream-gradient {
+      background: linear-gradient(135deg, #161513 0%, #1D1B18 55%, #24211D 100%);
+    }
+  </style>
+</head>
+
+<body class="font-blog bg-cream-gradient text-ink-light dark:text-ink-dark min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-amber-200 dark:selection:bg-amber-900">
+>
+  <header id="top-nav" class="hidden sticky top-0 z-20 backdrop-blur-md bg-cream-50/75 dark:bg-night-900/75 border-b border-cream-200/70 dark:border-night-700/70 transition-colors duration-300">
+    <div class="max-w-2xl mx-auto px-6 py-3.5 flex items-center justify-between">
+      
+      <button
+        id="back-btn"
+        onclick="goBack()"
+        class="inline-flex items-center gap-2 text-sm font-medium text-ink-muted dark:text-stone-400 hover:text-ink-light dark:hover:text-ink-dark transition-colors group"
+      >
+        <span class="inline-block transition-transform duration-200 group-hover:-translate-x-1">&larr;</span>
+        <span id="back-btn-label">Back</span>
+      </button>
+
+      <div
+        class="inline-flex items-center rounded-full border border-cream-200 dark:border-night-700 bg-white/70 dark:bg-night-800/80 shadow-sm p-1 gap-0.5"
+        role="group"
+        aria-label="Reading Settings"
+      >
+        <div id="zoom-controls" class="hidden items-center gap-0.5">
+          <button
+            onclick="changeZoom(-1)"
+            title="Decrease text size"
+            class="px-3 py-1 text-xs font-semibold rounded-full hover:bg-cream-100 dark:hover:bg-night-700 transition-colors"
+          >
+            A-
+          </button>
+
+          <div class="w-px h-4 bg-cream-200 dark:bg-night-700"></div>
+
+          <button
+            onclick="changeZoom(1)"
+            title="Increase text size"
+            class="px-3 py-1 text-xs font-semibold rounded-full hover:bg-cream-100 dark:hover:bg-night-700 transition-colors"
+          >
+            A+
+          </button>
+
+          <div class="w-px h-4 bg-cream-200 dark:bg-night-700"></div>
+        </div>
+
+        <button
+          id="theme-toggle-btn"
+          onclick="toggleDarkMode()"
+          title="Toggle dark mode"
+          class="px-3 py-1 text-xs font-semibold rounded-full hover:bg-cream-100 dark:hover:bg-night-700 transition-colors flex items-center gap-1.5"
+        >
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-2xl mx-auto px-6 py-12 md:py-20">
+
+    <section id="home-view" class="animate-fade-in flex flex-col items-center text-center justify-center min-h-[70vh]">
+      <div class="mb-7 relative group">
+        <img
+          src="https://i.imgur.com/15QNAhu.jpeg"
+          referrerpolicy="no-referrer"
+          alt="Kevin's Profile Picture"
+          class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover border-4 border-white dark:border-night-800 shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+        Hello, I'm Kevin.
+      </h1>
+      <p class="text-base md:text-lg text-ink-muted dark:text-stone-400 max-w-md leading-relaxed mb-9">
+        I am just a curious person, slowly trying to make sense of life. Writing about faith, relationships, personal reflections, while striving to become a better man than I was yesterday. This is little space to leave memories, revisit experiences, and remember how far I've grown.
+      </p>
+
+      <button
+        onclick="navigateTo('blogs')"
+        class="px-7 py-3 rounded-full bg-ink-light text-cream-50 dark:bg-cream-100 dark:text-night-900 font-medium text-sm md:text-base shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+      >
+        View My Blogs &rarr;
+      </button>
+    </section>
+
+    <section id="blogs-view" class="hidden animate-fade-in">
+      <div class="mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">My Blogs</h2>
+      </div>
+
+      <div id="blog-list" class="space-y-4"></div>
+
+      <div class="mt-14 pt-8 border-t border-cream-200/80 dark:border-night-700/80 text-center">
+        <p class="text-sm text-ink-muted dark:text-stone-500 italic">
+          Nothing more. Please stay tuned.
+        </p>
+      </div>
+    </section>
+
+
+    <article id="post-view" class="hidden animate-fade-in">
+      <div class="mb-8">
+        <p id="post-date" class="text-xs uppercase tracking-wider text-ink-muted dark:text-stone-400 mb-2"></p>
+        <h1 id="post-title" class="text-2xl md:text-3xl font-bold tracking-tight leading-snug"></h1>
+
+
+        <button
+          id="tts-btn"
+          onclick="toggleTTS()"
+          class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border border-cream-200 dark:border-night-700 bg-white/70 dark:bg-night-800/80 hover:bg-cream-100 dark:hover:bg-night-700 transition-colors"
+        >
+          <span id="tts-icon">🔊</span>
+          <span id="tts-label">Listen</span>
+        </button>
+      </div>
+
+      <div
+        id="post-content"
+        class="space-y-5 leading-relaxed text-ink-light/90 dark:text-ink-dark/90 transition-all duration-200"
+        style="font-size: 16px;"
+      ></div>
+    </article>
+
+  </main>
+
+
+  <footer class="w-full max-w-2xl mx-auto px-6 py-6 border-t border-cream-200/60 dark:border-night-700/60 text-center">
+    <p class="text-xs text-ink-muted dark:text-stone-500">
+      This website is made for school purposes only and for personal use.
+    </p>
+  </footer>
+
+  <script>
+    const blogPosts = [
+      {
+        id: 'first-post',
+        title: 'Sa Tunga sang Hunahuna kag Tagipusuon',
+        date: 'November 25, 2026',
+        summary: "In a world where we're often taught to think rationally and choose what's right, do we sometimes forget to make room for what we feel? A little space for questions, reflections, and the beauty of being human.",
+        content: [
+          `There are moments when I wonder whether I've become too focused on understanding everything.`,
+
+          `Whenever something happens, I tend to look for an explanation. <em>Ano ang natabo? Ano tani ang akon naubra? Ano ang matun-an ko halin diri?</em> I've always believed that understanding our experiences is one of the best ways to grow. After all, <em>paano ta bala makalearn sa aton mga sala kung indi naton pagnilayan ang natabo?</em>`,
+
+          `<strong>But what happens when we spend so much time trying to understand an experience that we eventually forget to feel it?</strong>`,
+
+          `This isn't exactly a sudden realization. I've come across similar posts and discussions on the Internet, and they made me wonder how much of what I've been reading actually reflects my own experiences. Looking back, I think I've been doing this for quite some time.`,
+
+          `A little background about me: I used to be more carefree, ambitious, and admittedly, a little self-centered. I was mostly concerned with my own aspirations and the things I wanted to accomplish. I had plans, expectations, and a rather optimistic outlook on what the year would bring. I remember starting the year thinking, "<em>Gusto ko na mag-graduate. Dali lang ni nga tuig ah. Ma-college na ko!</em>" I genuinely thought I had everything figured out.`,
+
+          `Well, <em>may ara gali sang plot twist.</em>`,
+
+          `When my mother had her stroke last August, everything took a different direction. Of course, I cried at first. That was my mother, after all. She's one of the people I love the most. But amidst everything that was happening, there was one question that kept me up at night and distracted me even in school: What now?`,
+
+          `"<em>Do I take over? Ano na matabo sa family ko? Paano na ni? Ano na lang ni kabuhi ko subong?</em>"`,
+
+          `I don't think I fully understood what being the eldest meant until then. I had always been familiar with the expectation of being responsible. I grew up hearing the familiar saying: "<em>Kung ikaw ang magulang, ikaw ang masaligan. Ikaw ang bahala kung may matabo.</em>" But knowing that expectation and actually having to live through it are two different things.`,
+
+          `As my mother remained in the hospital and eventually began her recovery, that sense of responsibility gradually became more apparent. There were family matters to consider, financial concerns, school responsibilities, and commitments in church that I still had to attend to. Suddenly, my plans were no longer the only things I had to think about. I found myself considering everyone else, sometimes even before considering myself.`,
+
+          `And perhaps that's when I started looking at life differently.`,
+
+          `I wouldn't necessarily say that I stopped being emotional. I often allowed myself to feel things, but only for a short while. What usually followed was a series of questions. I would examine my experiences, analyze my actions, and search for explanations. Sometimes, I would spend weeks thinking about what went wrong and what I could have done differently. <em>Daw indi gid ko mapunggan ang akon kaugalingon nga magpamangkot: "Ano ang akon sala? Ano tani ang akon naubra?"</em>`,
+
+          `Don't get me wrong. I believe there is value in reflection. Self-awareness is essential to personal growth. We cannot simply let every experience pass without considering what it has taught us. However, I've realized that there is a point when reflection becomes overanalysis. Sometimes, thinking too much doesn't necessarily lead us to better decisions. Instead, it can leave us second-guessing ourselves, reading too much into situations, and seeing problems where there might not be any.`,
+
+          `I've noticed this especially in my relationships. Whenever my friends share their problems, I tend to understand their situations and find solutions as quickly as possible. I genuinely want to help. However, sometimes I become so occupied with finding answers that I forget something rather simple: people don't always need solutions. <em>May ara gid nga mga tawo nga indi kinahanglan sang solusyon.</em> Sometimes, they simply need someone who will listen.`,
+
+          `It's interesting how I can recognize the importance of balance but still struggle to practice it myself.`,
+
+          `And then came a moment that made me revisit this realization.`,
+
+          `Earlier today, something happened that brought all these thoughts back and eventually prompted me to write this blog. I made a mistake involving a responsibility I genuinely wanted to fulfill. I found myself disappointed, especially knowing that I had also disappointed some members of my family. I kept telling myself that I was only trying to be a good son, a good grandson, and a good member of the family. I had good intentions, yet somehow, I still fell short of my own expectations.`,
+
+          `I was with my family when everything eventually became too much. It wasn't just the tiredness from that particular day. It was also the exhaustion of carrying responsibilities and trying to remain strong for the past few months. Somewhere along the way, I had become so accustomed to putting my emotions aside that I rarely gave myself the chance to acknowledge how I was actually feeling. There was always something else to attend to, another responsibility to fulfill, or another problem to understand.`,
+
+          `<strong>And that day, I broke down.</strong>`,
+
+          `I wanted to cry. It had been a long time since I had allowed myself to do so. I think what made that moment particularly difficult was how accustomed I had become to holding everything in. Even as I cried, I could feel that familiar tendency to suppress my emotions and pull myself together. But I was tired. <em>Nakapoy na ko.</em> I had spent so much time trying to be strong that, for once, I didn't want to force myself to understand another situation or figure out another solution.`,
+
+          `<strong>I just wanted to cry.</strong>`,
+
+          `I remember screaming out loud, "<em>Pahibi-a lang ko. Gusto ko magbatyag. Gusto ko maghibi.</em>"`,
+
+          `And I did.`,
+
+          `It might seem like an ordinary thing. After all, crying is a natural human response. But for me, it felt different. I felt disappointed in myself, but I also felt relieved. Perhaps I needed that moment more than I initially realized. For once, I allowed myself to experience what I was feeling without immediately trying to make sense of it.`,
+
+          `It made me think about how we approach our emotions. We often become so focused on distinguishing what is right from what is wrong, and what we should or shouldn't do. And while I believe that reason is important, I've also come to appreciate what our emotions can tell us. Our feelings reveal things about ourselves that we might not immediately recognize.`,
+
+          `I've come to think that there's a difference between knowing what is right and recognizing what we actually want. The mind helps us evaluate our decisions, consider their consequences, and discern what we ought to do. The heart, on the other hand, gives us an idea of what matters to us, what we desire, and sometimes, what we have been neglecting. <em>Indi tanan nga gusto naton amo ang insakto</em>, and not every feeling should dictate our actions. But that doesn't mean we should disregard those feelings altogether.`,
+
+          `Perhaps the point isn't to let one overpower the other. Instead, we should learn to listen to what our emotions are telling us while allowing reason to help us understand and respond to them. <strong>Our feelings can tell us what matters, but they don't always tell us what to do. Likewise, rationality can help us make sound decisions, but it shouldn't require us to ignore what we feel.</strong> After all, understanding what we want and knowing what we ought to do are both important.`,
+
+          `And that's something I want to keep learning.`,
+
+          `I don't want to abandon the part of me that thinks critically, reflects on mistakes, and tries to understand things. I value those qualities. But I also don't want to become someone who constantly searches for explanations and forgets to experience life along the way.`,
+
+          `We don't always have to figure everything out immediately. We don't always have to turn every disappointment into a lesson or every experience into something that needs an explanation. Sometimes, <em>hatagan man naton sang tyempo ang aton kaugalingon nga magbatyag.</em>`,
+
+          `After all, we're not just people who think, analyze, and make decisions. We're also people who experience, feel, and sometimes struggle to understand ourselves.`,
+
+          `<strong><em>Kis-a, indi naton kinahanglan sabton ang tanan dayon.</em> Sometimes, we just have to let ourselves feel. And that's okay.</strong>`
+        ]
+      },
+    ];
+
+    let currentView = 'home';
+    let zoomLevel = 16;
+    let isSpeaking = false;
+
+    const homeView = document.getElementById('home-view');
+    const blogsView = document.getElementById('blogs-view');
+    const postView = document.getElementById('post-view');
+    const topNav = document.getElementById('top-nav');
+    const zoomControls = document.getElementById('zoom-controls');
+    const backBtnLabel = document.getElementById('back-btn-label');
+
+    function renderBlogList() {
+      const listContainer = document.getElementById('blog-list');
+      listContainer.innerHTML = '';
+
+      blogPosts.forEach((post) => {
+        const card = document.createElement('button');
+        card.onclick = () => openPost(post.id);
+        card.className =
+          'w-full text-left p-6 rounded-2xl bg-white/70 dark:bg-night-800/70 border border-cream-200 dark:border-night-700 hover:border-amber-300 dark:hover:border-stone-500 shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5 block group';
+
+        card.innerHTML = `
+          <p class="text-xs text-ink-muted dark:text-stone-400 mb-1.5">${post.date}</p>
+          <h3 class="text-lg font-bold mb-2 group-hover:text-amber-800 dark:group-hover:text-amber-200 transition-colors">${post.title}</h3>
+          <p class="text-sm text-ink-muted dark:text-stone-400 leading-relaxed">${post.summary}</p>
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    function showView(viewName, postId = null, pushHistory = true) {
+      currentView = viewName;
+
+      homeView.classList.add('hidden');
+      blogsView.classList.add('hidden');
+      postView.classList.add('hidden');
+
+      if (viewName === 'home') {
+        topNav.classList.add('hidden');
+        zoomControls.classList.add('hidden');
+        zoomControls.classList.remove('inline-flex');
+        homeView.classList.remove('hidden');
+        if (pushHistory) history.pushState({ view: 'home' }, '', '#home');
+      } else if (viewName === 'blogs') {
+        topNav.classList.remove('hidden');
+        zoomControls.classList.add('hidden');
+        zoomControls.classList.remove('inline-flex');
+        backBtnLabel.textContent = 'Back to Home';
+        blogsView.classList.remove('hidden');
+        if (pushHistory) history.pushState({ view: 'blogs' }, '', '#blogs');
+      } else if (viewName === 'post' && postId) {
+        const post = blogPosts.find((p) => p.id === postId);
+        if (!post) return showView('blogs');
+
+        topNav.classList.remove('hidden');
+        zoomControls.classList.remove('hidden');
+        zoomControls.classList.add('inline-flex');
+        backBtnLabel.textContent = 'Back to Blogs';
+
+        document.getElementById('post-date').textContent = post.date;
+        document.getElementById('post-title').textContent = post.title;
+
+        const postImg = document.getElementById('post-image');
+        if (postImg) {
+          if (post.image) {
+            postImg.src = post.image;
+            postImg.alt = post.title;
+            postImg.classList.remove('hidden');
+          } else {
+            postImg.classList.add('hidden');
+          }
+        }
+
+        const contentEl = document.getElementById('post-content');
+        contentEl.innerHTML = post.content.map((para) => `<p>${para}</p>`).join('');
+        applyZoom();
+
+        postView.classList.remove('hidden');
+        if (pushHistory) history.pushState({ view: 'post', postId }, '', `#post-${postId}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTo(viewName) {
+      showView(viewName);
+    }
+
+    function openPost(postId) {
+      showView('post', postId);
+    }
+
+    function goBack() {
+      if (currentView === 'post') {
+        showView('blogs');
+      } else if (currentView === 'blogs') {
+        showView('home');
+      }
+    }
+
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.view) {
+        showView(event.state.view, event.state.postId || null, false);
+      } else {
+        showView('home', null, false);
+      }
+    });
+
+    function changeZoom(delta) {
+      zoomLevel = Math.min(24, Math.max(13, zoomLevel + delta * 2));
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const contentEl = document.getElementById('post-content');
+      if (contentEl) contentEl.style.fontSize = `${zoomLevel}px`;
+    }
+
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('kevin-blog-theme', isDark ? 'dark' : 'light');
+      updateThemeButton(isDark);
+    }
+
+    function updateThemeButton(isDark) {
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function toggleTTS() {
+      if (!('speechSynthesis' in window)) {
+        alert('Sorry, your browser does not support text-to-speech.');
+        return;
+      }
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        resetTTSButton();
+        return;
+      }
+
+      const title = document.getElementById('post-title').textContent;
+      const body = document.getElementById('post-content').innerText;
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${body}`);
+
+      utterance.rate = 0.95;
+      utterance.onend = () => resetTTSButton();
+      utterance.onerror = () => resetTTSButton();
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      document.getElementById('tts-icon').textContent = '⏹️';
+      document.getElementById('tts-label').textContent = 'Stop';
+    }
+
+    function resetTTSButton() {
+      isSpeaking = false;
+      const icon = document.getElementById('tts-icon');
+      const label = document.getElementById('tts-label');
+      if (icon) icon.textContent = '🔊';
+      if (label) label.textContent = 'Listen';
+    }
+
+    (function init() {
+      const savedTheme = localStorage.getItem('kevin-blog-theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        updateThemeButton(true);
+      }
+
+      renderBlogList();
+      history.replaceState({ view: 'home' }, '', '#home');
+    })();
+  </script>
+
+</body>
+</html>
